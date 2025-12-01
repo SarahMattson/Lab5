@@ -1,3 +1,5 @@
+using System.Reflection.Metadata.Ecma335;
+
 namespace Lab5
 {
     public partial class Form1 : Form
@@ -58,7 +60,7 @@ namespace Lab5
         *  Sent: nothing
         *  Return: nothing
         *  Clear the labels */
-        
+
         private void ClearOneRoll()
         {
             lblDice1.Text = "";
@@ -116,7 +118,7 @@ namespace Lab5
             int dice2 = Convert.ToInt16(lblDice2.Text);
             int diceResult = dice1 + dice2;
             string Name = "";
-            
+
 
             switch (diceResult)
             {
@@ -141,23 +143,36 @@ namespace Lab5
                 case 12:
                     Name = "Boxcars";
                     break;
-                default: 
+                default:
                     Name = "No special name";
                     break;
             }
             return Name;
-           
+
         }
 
         private void btnSwapNumbers_Click(object sender, EventArgs e)
         {
             //call ftn DataPresent twice sending string returning boolean
-
+            DataPresent(lblDice1.Text);
+            DataPresent(lblDice2.Text);
             //if data present in both labels, call SwapData sending both strings
+            if (DataPresent(lblDice1.Text) && DataPresent(lblDice2.Text))
+            {
+                string dice1 = lblDice1.Text;
+                string dice2 = lblDice2.Text;
+                SwapData(ref dice1, ref dice2);
 
-            //put data back into labels
+                //put data back into labels
+                lblDice1.Text = dice1;
+                lblDice2.Text = dice2;
+            }
 
             //if data not present in either label display error msg
+            else
+            {
+                MessageBox.Show("Roll the dice", "Data Missing");
+            }
         }
 
         /* Name: DataPresent
@@ -166,10 +181,30 @@ namespace Lab5
         * See if string is empty or not*/
 
 
+        private bool DataPresent(string labelText)
+        {
+            if (string.IsNullOrEmpty(labelText))
+            {
+                return false;
+            }
+
+            return true;
+        }
+
+
+
         /* Name: SwapData
         * Sent: 2 strings
         * Return: none 
         * Swaps the memory locations of two strings*/
+        private void SwapData(ref string dice1, ref string dice2)
+        {
+
+            string temp = dice1;
+            dice1 = dice2;
+            dice2 = temp;
+
+        }
 
         private void btnGenerate_Click(object sender, EventArgs e)
         {
@@ -200,6 +235,23 @@ namespace Lab5
             {
                 grpOneRoll.Hide();
                 grpMarkStats.Show();
+            }
+        }
+
+        private void chkSeed_CheckedChanged(object sender, EventArgs e)
+        {
+            if (chkSeed.Checked == true)
+            {
+                DialogResult result = MessageBox.Show("Are you sure you want a seed value?", "Confirm Seed Value", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                 if (result == DialogResult.Yes)
+                {
+                    chkSeed.Checked = true;
+                }
+                else if (result == DialogResult.No)
+                {
+                    chkSeed.Checked = false;
+                }
+
             }
         }
 
