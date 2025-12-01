@@ -40,13 +40,18 @@ namespace Lab5
         {
             int dice1, dice2;
             //call ftn RollDice, placing returned number into integers
-            RollDice();
+            dice1 = RollDice();
+            dice2 = RollDice();
+
             //place integers into labels
-            lblDice1.Text = Convert.ToString(); //Left off here Nov.30th, drawing blank on conversion because I'm sleeeeeepy :)
+            lblDice1.Text = Convert.ToString(dice1);
+            lblDice2.Text = Convert.ToString(dice2);
+
             // call ftn GetName sending total and returning name
+            GetName();
 
             //display name in label
-
+            lblRollName.Text = GetName();
         }
 
         /* Name: ClearOneRoll
@@ -97,13 +102,52 @@ namespace Lab5
         * Finds the name of dice roll based on total.
         * Use a switch statement with one return only
         * Names: 2 = Snake Eyes
-        *        3 = Litle Joe
+        *        3 = Little Joe
         *        5 = Fever
         *        7 = Most Common
         *        9 = Center Field
         *        11 = Yo-leven
         *        12 = Boxcars
         * Anything else = No special name*/
+
+        private string GetName()
+        {
+            int dice1 = Convert.ToInt16(lblDice1.Text);
+            int dice2 = Convert.ToInt16(lblDice2.Text);
+            int diceResult = dice1 + dice2;
+            string Name = "";
+            
+
+            switch (diceResult)
+            {
+                case 2:
+                    Name = "Snake Eyes";
+                    break;
+                case 3:
+                    Name = "Little Joe";
+                    break;
+                case 5:
+                    Name = "Fever";
+                    break;
+                case 7:
+                    Name = "Most Common";
+                    break;
+                case 9:
+                    Name = "Center Field";
+                    break;
+                case 11:
+                    Name = "Yo-leven";
+                    break;
+                case 12:
+                    Name = "Boxcars";
+                    break;
+                default: 
+                    Name = "No special name";
+                    break;
+            }
+            return Name;
+           
+        }
 
         private void btnSwapNumbers_Click(object sender, EventArgs e)
         {
