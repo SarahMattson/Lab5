@@ -184,6 +184,7 @@
             radOneRoll.TabStop = true;
             radOneRoll.Text = "One Roll";
             radOneRoll.UseVisualStyleBackColor = true;
+            radOneRoll.CheckedChanged += radOneRoll_CheckedChanged;
             // 
             // groupBox1
             // 
